@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>Beauty&Cosmetics | ร้านเครื่องสำอางออนไลน์</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>Beauty<span class="amp">&</span>Cosmetics<small>BEAUTY IN EVERY DAY</small></span></a>
+    <nav><a href="#home">หน้าแรก</a><a href="#products">สินค้า</a><a href="#about">เกี่ยวกับเรา</a></nav>
+    <div class="actions">
+      <button class="icon-btn" id="cart-button" aria-label="ตะกร้าสินค้า">ตะกร้า <b id="cart-count">0</b></button>
+      <button class="primary small" id="account-button">เข้าสู่ระบบ</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR BEAUTY, YOUR WAY</span>
+        <h1>เผยเสน่ห์ในแบบ<br><em>ที่เป็นคุณ</em></h1>
+        <p>เลือกช้อปเครื่องสำอางและไอเท็มดูแลตัวเองที่คุณหลงรัก เติมความมั่นใจในทุกวัน</p>
+        <a class="primary" href="#products">เลือกชมสินค้า <span>→</span></a>
+        <div class="hero-note"><span>✦</span> ค้นพบความสวยในแบบของคุณ</div>
+      </div>
+      <div class="hero-art" aria-label="ภาพตกแต่งเครื่องสำอาง">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="product-shape bottle"><span>BEAUTY</span></div>
+        <div class="product-shape jar"><span>GLOW</span></div>
+        <div class="flower">✿</div><div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+        <div class="art-caption">A LITTLE<br>MORE GLOW</div>
+      </div>
+    </section>
+    <section class="benefits">
+      <div><span>♡</span><b>คัดสรรสินค้า</b><small>เลือกสิ่งที่ใช่สำหรับคุณ</small></div>
+      <div><span>✧</span><b>ช้อปง่าย</b><small>เลือกชมสินค้าได้สะดวก</small></div>
+      <div><span>❀</span><b>ดูแลทุกออเดอร์</b><small>ใส่ใจในทุกคำสั่งซื้อ</small></div>
+    </section>
+    <section class="section" id="products">
+      <div class="section-heading"><div><span class="eyebrow">OUR COLLECTION</span><h2>สินค้าแนะนำ</h2><p>เลือกไอเท็มที่เหมาะกับคุณ</p></div><span class="live-label" id="connection-status">กำลังเชื่อมต่อร้านค้า…</span></div>
+      <div class="product-grid" id="product-grid"><div class="loading">กำลังโหลดสินค้า…</div></div>
+    </section>
+    <section class="about" id="about"><div class="about-icon">B<span>&</span>C</div><div><span class="eyebrow">ABOUT OUR STORE</span><h2>ความสวยที่เริ่มต้นจากตัวคุณ</h2><p>Beauty&Cosmetics คือพื้นที่สำหรับค้นพบไอเท็มความงามที่ช่วยเติมความมั่นใจในทุกวัน</p></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">B</span><span>Beauty<span class="amp">&</span>Cosmetics</span></a><small>© <span id="year"></span> Beauty&Cosmetics. All rights reserved.</small></footer>
+
+  <dialog id="account-dialog" class="modal">
+    <form method="dialog"><button class="close" aria-label="ปิด">×</button></form>
+    <span class="eyebrow">WELCOME BACK</span><h2>เข้าสู่ระบบ</h2>
+    <p class="muted">เข้าสู่ระบบเพื่อจัดการบัญชีของคุณ</p>
+    <label>อีเมล<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน"></label>
+    <button class="primary full" id="login-button">เข้าสู่ระบบ</button>
+    <button class="text-button" id="signup-button">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+    <p class="notice" id="auth-message"></p>
+  </dialog>
+  <dialog id="cart-dialog" class="modal">
+    <form method="dialog"><button class="close" aria-label="ปิด">×</button></form>
+    <span class="eyebrow">YOUR BAG</span><h2>ตะกร้าสินค้า</h2>
+    <div id="cart-items" class="cart-items">ยังไม่มีสินค้าในตะกร้า</div>
+    <div class="cart-total"><b>รวม</b><strong id="cart-total">฿0.00</strong></div>
+    <p class="notice">ตะกร้าในเวอร์ชันเริ่มต้นนี้เก็บไว้ในหน้าเว็บเท่านั้น ระบบสั่งซื้อและชำระเงินจริงจะทำในขั้นตอนถัดไป</p>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
