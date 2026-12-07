@@ -49,6 +49,79 @@ function renderCart() {
   $("cart-total").textContent = "฿" + cart.reduce((n,p)=>n+productPrice(p)*p.qty,0).toLocaleString("th-TH");
 }
 $("cart-button").addEventListener("click", () => $("cart-dialog").showModal());
+$("#checkout-button").addEventListener("click", async () => {
+  try {
+    if (cart.length === 0) {
+      alert("กรุณาเลือกสินค้าก่อนสั่งซื้อ");
+      return;
+    }
+
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!user) {
+      alert("กรุณาเข้าสู่ระบบก่อนสั่งซื้อ");
+      $("#account-dialog").showModal();
+      return;
+    }
+
+    const shipping_name = prompt("ชื่อผู้รับสินค้า");
+    if (!shipping_name) return;
+
+    const shipping_phone = prompt("เบอร์โทรศัพท์");
+    if (!shipping_phone) return;
+
+    const shipping_address = prompt("ที่อยู่จัดส่ง");
+    if (!shipping_address) return;
+
+    const total = cart.reduce(
+      (sum, item) => sum + productPrice(item.p) * item.qty,
+      0
+    );
+
+    const { data: order, error } = await supabase
+      .from("orders")
+      .insert([{
+        order_number: "ORD-" + Date.now(),
+        user_id: user.id,
+        total: total,
+        status: "pending",
+        shipping_name,
+        shipping_phone,
+        shipping_address
+      }])
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    const items = cart.map(item => ({
+      order_id: order.id,
+      product_id: item.p.id,
+      product_name: productName(item.p),
+      price: productPrice(item.p),
+      quantity: item.qty
+    }));
+
+    const { error: itemError } = await supabase
+      .from("order_items")
+      .insert(items);
+
+    if (itemError) throw itemError;
+
+    cart = [];
+    renderCart();
+    $("#cart-dialog").close();
+
+    alert("สั่งซื้อสำเร็จ เลขที่คำสั่งซื้อ: " + order.order_number);
+
+  } catch (error) {
+    console.error(error);
+    alert("สั่งซื้อไม่สำเร็จ: " + error.message);
+  }
+});
 $("account-button").addEventListener("click", async () => {
   const { data: { user } } = await supabase.auth.getUser();
   if (user) { $("auth-message").textContent = `เข้าสู่ระบบแล้ว: ${user.email}`; }
